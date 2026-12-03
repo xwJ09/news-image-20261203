@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the news-image-20261203 v1 (MORNING edition) front page.
+"""Draw the news-image-20261203 v2 (FULL-DAY edition) front page.
 
 Newspaper front page, 1024x1024 PNG, PIL. Deterministic: no randomness,
 no timestamps, no network. Run: python3 draw_image.py [out.png]
@@ -76,111 +76,125 @@ def tag_color(tag):
 # (num, headline, body, tag, source, region, field, lon, lat)
 # lon/lat None => no map pin (global story).
 LEADS = [
-    (1, "HOUTHI MISSILE HITS RIYADH",
+    (1, "NVIDIA CEO GRILLED BY SENATE",
+     "Jensen Huang admits for the first time Nvidia chips are being smuggled to "
+     "China; senators of both parties call him a liar and a security risk; shares -1.3%.",
+     "CONFIRMED", "Reuters · AP", "N. AMERICA", "TECH", -77.0, 38.9),
+    (2, "BITCOIN CRASHES 14%, LOWEST SINCE AUG 2024",
+     "Bitcoin falls nearly 14% on Thursday to its lowest since August 2024; the "
+     "crypto market value drops below $2 trillion after an NSA encryption warning.",
+     "CONFIRMED", "Reuters Breakingviews · CNN", "GLOBAL", "CRYPTO", None, None),
+    (3, "HOUTHI MISSILE HITS RIYADH",
      "Saudi defences destroy a Houthi cruise missile over the capital at 01:59; "
      "debris falls on an office tower in Olaya, injuring four.",
      "CONFIRMED", "Saudi Civil Defence · Reuters", "MIDDLE EAST", "CONFLICT", 46.7, 24.6),
-    (2, "INDONESIA TO CUT STATE FIRMS 1,000 TO 70",
-     "President Prabowo says sovereign fund Danantara will shrink state-owned "
-     "enterprises from about 1,000 to around 70 by 2027.",
-     "OFFICIAL", "Prabowo · Reuters", "ASIA", "ECONOMY", 106.8, -6.2),
-    (3, "KIM HEADS HOME AFTER FIRST STATE VISIT IN 44 YEARS",
-     "Kim Jong Un heads home by train after a state visit to China, the first by a "
-     "North Korean leader in 44 years; Xi and Kim agree to deepen ties.",
-     "REPORTED", "Yonhap · KCNA", "ASIA", "POLITICS", 116.4, 39.9),
 ]
 
 MIDS = [
-    (4, "S. KOREA EX-FIRST LADY'S 5-YR TERM FINAL",
+    (4, "KIM ENDS FIRST STATE VISIT IN 44 YEARS",
+     "Kim Jong Un heads home by train after a state visit to China, the first by a "
+     "North Korean leader in 44 years.",
+     "REPORTED", "Yonhap · KCNA", "ASIA", "POLITICS", 116.4, 39.9),
+    (5, "INDONESIA TO CUT STATE FIRMS TO 70",
+     "President Prabowo says Danantara will shrink state-owned firms from ~1,000 to ~70 by 2027.",
+     "OFFICIAL", "Prabowo · Reuters", "ASIA", "ECONOMY", 106.8, -6.2),
+    (6, "KYIV MALL HIT, 4 KILLED",
+     "Russian strike hits the Oasis mall in Obolon; 4 killed, 20 taken to hospital; a fifth dies elsewhere in Kyiv.",
+     "CONFIRMED", "Reuters · AP", "EUROPE", "CONFLICT", 30.5, 50.45),
+    (7, "US JOBLESS CLAIMS LOWEST SINCE 1969",
+     "Initial claims fall 10,000 to 181,000, the lowest since May 1969; Thanksgiving-week noise flagged.",
+     "CONFIRMED", "Reuters", "N. AMERICA", "ECONOMY", -77.0, 38.9),
+    (8, "S. KOREA EX-FIRST LADY'S 5-YR TERM FINAL",
      "Kim Keon Hee's 5-year term upheld; total 9 years.",
      "CONFIRMED", "Yonhap · Reuters", "ASIA", "JUSTICE", 126.97, 37.57),
-    (5, "JAPAN SERVICES PMI 50.9",
+    (9, "DENMARK SIGNS FRENCH NUCLEAR PACT",
+     "Frederiksen meets Macron in Paris and signs a declaration of intent on nuclear-deterrence cooperation.",
+     "CONFIRMED", "Reuters", "EUROPE", "DEFENCE", 2.35, 48.85),
+    (10, "JAPAN SERVICES PMI 50.9",
      "Growth slows to a six-month low in November; confidence at its lowest since early Covid.",
      "CONFIRMED", "S&P Global · Reuters", "ASIA", "ECONOMY", 139.7, 35.7),
-    (6, "ASIAN MARKETS RALLY, DAY 6",
+    (11, "ASIAN MARKETS RALLY, DAY 6",
      "MSCI Asia-Pacific +0.2%, Nikkei +0.5%, Korea +0.8% as the rally runs to a sixth day.",
      "CONFIRMED", "Reuters", "ASIA", "MARKETS", 114.2, 22.3),
-    (7, "BITCOIN $59,308, BELOW $60,000",
-     "BTC stuck under $60k; Fear & Greed 13, extreme fear; ETFs see a 10th straight day of outflows.",
-     "CONFIRMED", "AltVerdict", "GLOBAL", "CRYPTO", None, None),
-    (8, "DONCIC TRIPLE-DOUBLE LIFTS LAKERS",
+    (12, "DONCIC TRIPLE-DOUBLE LIFTS LAKERS",
      "Luka Doncic: 45 pts, 12 reb, 11 ast, 5 stl as the Lakers beat the Pelicans 129-123.",
      "CONFIRMED", "AP", "N. AMERICA", "SPORT", -118.2, 34.0),
-    (9, "WEMBANYAMA 34, SPURS RALLY",
+    (13, "WEMBANYAMA 34, SPURS RALLY",
      "Victor Wembanyama scores 34 with 11 rebounds; Dylan Harper adds 31 in a 120-109 win.",
      "CONFIRMED", "AP", "N. AMERICA", "SPORT", -98.5, 29.4),
-    (10, "76ERS 18-5, BEAT NUGGETS",
+    (14, "76ERS 18-5, BEAT NUGGETS",
      "Maxey and Edgecombe score 26 each as a depleted Philadelphia beats Denver 119-103.",
      "CONFIRMED", "AP", "N. AMERICA", "SPORT", -75.2, 40.0),
-    (11, "US SCHOOL LUNCH RULES",
-     "The Trump administration proposes new school lunch rules and a definition of ultraprocessed food.",
-     "REPORTED", "AP", "N. AMERICA", "POLITICS", -77.0, 38.9),
-    (12, "PARAGUAY EX-FIRST LADY CHARGED",
-     "Charged with money laundering after a bank collapse.",
-     "REPORTED", "AFP", "S. AMERICA", "JUSTICE", -57.6, -25.3),
-    (13, "BBC LOSES TRUMP APPEAL",
-     "The BBC loses its appeal against Donald Trump's $10bn lawsuit.",
-     "REPORTED", "BBC", "EUROPE", "MEDIA", -0.1, 51.5),
-    (14, "WALMART NAMES FLIPKART CEO",
-     "Rohit Bhagat is named chief executive of Flipkart.",
-     "REPORTED", "Bloomberg", "ASIA", "BUSINESS", 77.6, 13.0),
-    (15, "NORTHERN STAR ANSWERS $25.6BN BID",
-     "The board responds to Gold Fields' revised A$38.5bn offer for the Australian miner.",
-     "REPORTED", "Reuters", "OCEANIA", "BUSINESS", 115.9, -31.95),
+    (15, "NEPAL DECLARES 3,915 FLOOD DEAD",
+     "Nepal declares dead 3,915 people missing since the August floods, incl. 623 foreigners.",
+     "REPORTED", "AP · Reuters", "ASIA", "DISASTER", 85.3, 27.7),
 ]
 
 ALSO = [
-    (16, "TRUMP AUTHORISES SYRIA MILITARY AID", "REPORTED", "MIDDLE EAST", 36.3, 33.5),
-    (17, "INDIA VOTES TO EXPAND PARLIAMENT", "REPORTED", "ASIA", 77.2, 28.6),
-    (18, "THAKSIN ACQUITTAL UPHELD", "REPORTED", "ASIA", 100.5, 13.75),
-    (19, "MALAYSIA DRUG BUST, 22 NABBED", "REPORTED", "ASIA", 101.7, 3.1),
-    (20, "HAITI OPENS NEW HOSPITAL", "REPORTED", "N. AMERICA", -72.3, 18.5),
-    (21, "NEW JERSEY MAN KILLS 3, DIES", "REPORTED", "N. AMERICA", -74.5, 40.0),
-    (22, "POPE CONFIRMS SSPX EXCOMMUNICATION", "REPORTED", "EUROPE", 12.45, 41.9),
-    (23, "UN AGENCY STOPS AID TO CAMEROON DEPORTEES", "REPORTED", "AFRICA", 11.5, 3.85),
-    (24, "MEXICO CARTEL BOMBS", "REPORTED", "N. AMERICA", -99.1, 19.4),
-    (25, "WEST BANK CHURCH ATTACKS", "REPORTED", "MIDDLE EAST", 35.2, 31.9),
-    (26, "RUSSIA SEEKS LOCAL TRUCE", "REPORTED", "EUROPE", 35.2, 47.85),
-    (27, "OPENAI CRACKS UK CYBER TEST", "REPORTED", "EUROPE", -0.1, 51.5),
-    (28, "GAIA MAPS MILKY WAY", "REPORTED", "GLOBAL", None, None),
-    (29, "UNESCO ADDS HERITAGE", "REPORTED", "GLOBAL", 2.35, 48.85),
-    (30, "LA WILDLIFE CROSSING OPENS", "REPORTED", "N. AMERICA", -118.2, 34.0),
-    (31, "IRAN SHIP SINKS, 11 MISSING", "REPORTED", "ASIA", 50.0, 42.0),
-    (32, "41 ELEPHANTS DIE IN BOTSWANA", "REPORTED", "AFRICA", 25.9, -24.6),
-    (33, "CAMBODIA AIDS UKRAINE FIGHTERS", "REPORTED", "ASIA", 104.9, 11.55),
-    (34, "US COURT SPLIT ON GUN BAN", "REPORTED", "N. AMERICA", -77.0, 38.9),
-    (35, "NETS SILENCE THUNDER", "CONFIRMED", "N. AMERICA", -97.5, 35.5),
-    (36, "SUNS BEAT KINGS 116-101", "CONFIRMED", "N. AMERICA", -121.5, 38.6),
+    (16, "US SCHOOL LUNCH RULES", "REPORTED", "N. AMERICA", -77.0, 38.9),
+    (17, "PARAGUAY LADY CHARGED", "REPORTED", "S. AMERICA", -57.6, -25.3),
+    (18, "BBC LOSES TRUMP APPEAL", "REPORTED", "EUROPE", -0.1, 51.5),
+    (19, "FLIPKART GETS NEW CEO", "REPORTED", "ASIA", 77.6, 13.0),
+    (20, "NORTHERN STAR $25.6BN", "REPORTED", "OCEANIA", 115.9, -31.95),
+    (21, "US AUTHORISES SYRIA AID", "REPORTED", "MIDDLE EAST", 36.3, 33.5),
+    (22, "INDIA EXPANDS PARLIAMENT", "REPORTED", "ASIA", 77.2, 28.6),
+    (23, "THAKSIN ACQUITTAL UPHELD", "REPORTED", "ASIA", 100.5, 13.75),
+    (24, "MALAYSIA BUSTS DRUG RING", "REPORTED", "ASIA", 101.7, 3.1),
+    (25, "HAITI OPENS NEW HOSPITAL", "REPORTED", "N. AMERICA", -72.3, 18.5),
+    (26, "NJ MAN KILLS 3, DIES", "REPORTED", "N. AMERICA", -74.5, 40.0),
+    (27, "POPE CONFIRMS SSPX BAN", "REPORTED", "EUROPE", 12.45, 41.9),
+    (28, "UN DROPS CAMEROON AID", "REPORTED", "AFRICA", 11.5, 3.85),
+    (29, "MEXICO CARTEL BOMBS", "REPORTED", "N. AMERICA", -99.1, 19.4),
+    (30, "WEST BANK CHURCHES HIT", "REPORTED", "MIDDLE EAST", 35.2, 31.9),
+    (31, "RUSSIA SEEKS LOCAL TRUCE", "REPORTED", "EUROPE", 35.2, 47.85),
+    (32, "OPENAI ACES UK CYBER TEST", "REPORTED", "EUROPE", -0.1, 51.5),
+    (33, "GAIA MAPS MILKY WAY", "REPORTED", "GLOBAL", None, None),
+    (34, "UNESCO ADDS HERITAGE", "REPORTED", "GLOBAL", 2.35, 48.85),
+    (35, "LA WILDLIFE CROSSING", "REPORTED", "N. AMERICA", -118.2, 34.0),
+    (36, "IRAN SHIP SINKS, 11 LOST", "REPORTED", "ASIA", 50.0, 42.0),
+    (37, "41 ELEPHANTS DIE", "REPORTED", "AFRICA", 25.9, -24.6),
+    (38, "CAMBODIA AIDS UKRAINE", "REPORTED", "ASIA", 104.9, 11.55),
+    (39, "COURT SPLIT ON GUN BAN", "REPORTED", "N. AMERICA", -77.0, 38.9),
+    (40, "NETS SILENCE THUNDER", "CONFIRMED", "N. AMERICA", -97.5, 35.5),
+    (41, "SUNS BEAT KINGS 116-101", "CONFIRMED", "N. AMERICA", -121.5, 38.6),
+    (42, "IRGC: TANKER HIT MINE", "CLAIM", "MIDDLE EAST", 56.5, 26.5),
+    (43, "24,000 VATICAN CASES", "REPORTED", "EUROPE", 12.45, 41.9),
+    (44, "NOVEMBER HEAT RECORD", "REPORTED", "GLOBAL", None, None),
+    (45, "RECORD-STRONG EL NINO", "REPORTED", "GLOBAL", None, None),
+    (46, "NASDAQ +0.3%, DOW -0.2%", "CONFIRMED", "N. AMERICA", -74.0, 40.7),
+    (47, "TRUMP: WARSH CALLED HIM", "REPORTED", "N. AMERICA", -77.0, 38.9),
 ]
 
 NUMBERS = [
     ("4", "injured in Riyadh"),
     ("1,000→70", "state firms, Indonesia"),
     ("44", "yrs since last state visit"),
-    ("$59,308", "Bitcoin, below $60k"),
-    ("45", "Doncic points"),
-    ("50.9", "Japan services PMI"),
+    ("-14%", "Bitcoin, Dec 3 crash"),
+    ("181,000", "jobless claims, since 1969"),
+    ("3,915", "Nepal flood missing dead"),
 ]
 
 TIMELINE = [
     ("00:00", "Houthi missile down over Riyadh"),
     ("01:00", "Japan services PMI 50.9 released"),
-    ("02:00", "Bitcoin $59,308, below $60,000"),
-    ("04:00", "Bitcoin slips on rate-hike bets"),
     ("05:00", "Danantara to cut SOEs to 70"),
+    ("13:30", "US jobless claims 181,000 released"),
+    ("16:24", "Crypto market value below $2 trillion"),
 ]
 
 DATE_CHECK = (
     "Every story here happened, or was first reported, on Thursday 3 December 2026. "
     "Deliberately left out (earlier days): Warren Buffett died Tue 1 Dec · Mauritania boat "
-    "capsized Tue 1 Dec, 224 dead · Russian strikes hit Kyiv, German embassy damaged Wed 2 Dec · "
-    "UAE quit the Sudan Quad Wed 2 Dec · US Senate passed Epstein Files Transparency Act II Wed 2 Dec · "
-    "Rubio backed Poland missile plan at NATO Wed 2 Dec · Ford recalled 704,152 SUVs Wed 2 Dec · "
-    "Nasser Hospital strike Thu 12 Nov."
+    "capsized Tue 1 Dec, 224 dead · Kyiv strikes Wed 2 Dec — separate from the Thu 3 Dec mall "
+    "strike, 4 dead · UAE quit the Sudan Quad Wed 2 Dec · US Senate passed Epstein Files "
+    "Transparency Act II Wed 2 Dec · Rubio backed Poland missile plan at NATO Wed 2 Dec · "
+    "Ford recalled 704,152 SUVs Wed 2 Dec · Nobel Peace Prize chair ousted Wed 2 Dec · UN Horn "
+    "of Africa warning Wed 2 Dec · Hormuz tankers hit mines Tue 1 Dec · Nasser Hospital strike "
+    "Thu 12 Nov · Haloti Ngata died Mon 30 Nov."
 )
 
 SOURCES = ("Sources: Reuters · AP · AFP · Yonhap · KCNA · Bloomberg · S&P Global · Saudi Civil Defence · "
-           "AltVerdict · BBC · Manila Times · Times Now")
+           "BBC · CNN · WMO · Copernicus · NCR")
 
 LEGEND = ("Tags: CONFIRMED = 2+ outlets · OFFICIAL = on the record · REPORTED = one outlet · "
           "CLAIM = one side's word · ONGOING / PENDING = developing")
@@ -215,47 +229,56 @@ def art_riyadh(d, x0, y0, w, h):
     d.line([x0 + 18, y0 + 14, cx - 12, cy - 4], fill=(200, 200, 200), width=2)
 
 
-def art_jakarta(d, x0, y0, w, h):
-    """Office towers with a big down arrow: 1,000 -> 70."""
-    d.rectangle([x0, y0, x0 + w, y0 + h], fill=(232, 238, 240))
+def art_nvidia(d, x0, y0, w, h):
+    """Capitol dome under a dark sky, green chip in the foreground: Senate grilling."""
+    d.rectangle([x0, y0, x0 + w, y0 + h], fill=(18, 28, 52))
     base = y0 + h
-    for bx, bw, bh, col in [(8, 40, 46, (70, 110, 140)), (54, 34, 62, (40, 80, 120)),
-                            (94, 44, 38, (90, 130, 160)), (144, 36, 56, (50, 95, 130)),
-                            (186, 40, 42, (70, 110, 140)), (232, 34, 60, (40, 80, 120)),
-                            (272, 38, 36, (90, 130, 160))]:
-        d.rectangle([x0 + bx, base - bh, x0 + bx + bw, base], fill=col)
-        for wy in range(base - bh + 6, base - 4, 9):
-            for wx in range(x0 + bx + 5, x0 + bx + bw - 4, 9):
-                d.rectangle([wx, wy, wx + 4, wy + 4], fill=(220, 235, 245))
-    # down arrow
-    ax, ay = x0 + w - 78, y0 + 8
-    d.polygon([(ax, ay), (ax + 26, ay), (ax + 26, ay + 26), (ax + 38, ay + 26),
-               (ax + 13, ay + 52), (ax - 12, ay + 26), (ax, ay + 26)], fill=RED)
+    # capitol dome
+    cx = x0 + w // 2
+    d.pieslice([cx - 42, y0 + 6, cx + 42, y0 + 74], 180, 360, fill=(215, 218, 225))
+    d.rectangle([cx - 52, y0 + 40, cx + 52, base - 30], fill=(190, 194, 205))
+    for colx in range(cx - 46, cx + 44, 14):
+        d.rectangle([colx, y0 + 46, colx + 6, base - 30], fill=(150, 154, 168))
+    d.rectangle([cx - 2, y0 - 2, cx + 2, y0 + 8], fill=(250, 200, 90))
+    # green chip, bottom right
+    chipx, chipy, cs = x0 + w - 108, base - 52, 44
+    d.rectangle([chipx, chipy, chipx + cs, chipy + cs], fill=(20, 90, 50))
+    d.rectangle([chipx + 6, chipy + 6, chipx + cs - 6, chipy + cs - 6],
+                outline=(120, 220, 140), width=2)
+    for px in (chipx + 10, chipx + 22, chipx + 34):
+        d.line([px, chipy - 8, px, chipy], fill=(200, 200, 200), width=2)
+        d.line([px, chipy + cs, px, chipy + cs + 8], fill=(200, 200, 200), width=2)
+    # red down arrow over the chip
+    ax, ay = chipx - 34, chipy - 6
+    d.polygon([(ax, ay), (ax + 16, ay), (ax + 16, ay + 16), (ax + 26, ay + 16),
+               (ax + 8, ay + 34), (ax - 10, ay + 16), (ax, ay + 16)], fill=RED)
 
 
-def art_kim(d, x0, y0, w, h):
-    """Great Hall, red flag, armoured train: Kim's state visit to China."""
-    d.rectangle([x0, y0, x0 + w, y0 + h], fill=(240, 224, 196))
+def art_bitcoin(d, x0, y0, w, h):
+    """Orange coin with a B, red crash arrow and a falling chart line."""
+    d.rectangle([x0, y0, x0 + w, y0 + h], fill=(24, 20, 16))
     base = y0 + h
-    # Great Hall block
-    d.rectangle([x0 + 20, base - 52, x0 + w - 20, base - 14], fill=(150, 40, 40))
-    # roof
-    d.polygon([(x0 + 14, base - 52), (x0 + w - 14, base - 52),
-               (x0 + w - 30, base - 64), (x0 + 30, base - 64)], fill=(120, 30, 30))
-    # columns
-    for cx in range(x0 + 34, x0 + w - 30, 24):
-        d.rectangle([cx, base - 50, cx + 8, base - 14], fill=(250, 240, 220))
-    # flag pole and red flag
-    d.rectangle([x0 + w // 2 - 1, y0 + 6, x0 + w // 2 + 1, base - 64], fill=(90, 90, 90))
-    d.polygon([(x0 + w // 2 + 1, y0 + 6), (x0 + w // 2 + 34, y0 + 12),
-               (x0 + w // 2 + 1, y0 + 18)], fill=(185, 28, 28))
-    # armoured train
-    d.rectangle([x0 + 8, base - 14, x0 + w - 8, base - 2], fill=(30, 60, 50))
-    for wx in range(x0 + 16, x0 + w - 16, 20):
-        d.rectangle([wx, base - 12, wx + 10, base - 6], fill=(250, 220, 120))
+    # falling chart line
+    pts = [(x0 + 10, y0 + 18), (x0 + 60, y0 + 26), (x0 + 110, y0 + 22),
+           (x0 + 160, y0 + 40), (x0 + 210, y0 + 52), (x0 + 260, y0 + 66),
+           (x0 + 300, y0 + 76)]
+    d.line(pts, fill=(230, 60, 50), width=3)
+    for (px, py) in pts:
+        d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(230, 60, 50))
+    # big coin
+    cx, cy, r = x0 + 84, y0 + 52, 30
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(247, 147, 26))
+    d.ellipse([cx - r + 5, cy - r + 5, cx + r - 5, cy + r - 5],
+              outline=(255, 210, 140), width=2)
+    d.text((cx - 9, cy - 16), "B", font=font(SANS_B, 30), fill=(255, 255, 255))
+    # red down arrow, right side
+    ax, ay = x0 + w - 66, y0 + 14
+    d.polygon([(ax, ay), (ax + 22, ay), (ax + 22, ay + 30), (ax + 36, ay + 30),
+               (ax + 11, ay + 56), (ax - 14, ay + 30), (ax, ay + 30)], fill=RED)
+    d.text((x0 + w - 96, base - 16), "-14%", font=font(SANS_B, 14), fill=(230, 60, 50))
 
 
-LEAD_ART = {1: art_riyadh, 2: art_jakarta, 3: art_kim}
+LEAD_ART = {1: art_nvidia, 2: art_bitcoin, 3: art_riyadh}
 
 
 # ---------------------------------------------------------------- sections
@@ -270,8 +293,8 @@ def section_header(d, img):
     draw_lines(d, ["THURSDAY 3 DECEMBER 2026"], M, y, f_date, INK,
                align="center", width=W - 2 * M)
     y = 76
-    draw_lines(d, ["HOUTHI MISSILE HITS RIYADH  •  INDONESIA TO CUT 1,000 STATE FIRMS  •  "
-                   "KIM HEADS HOME AFTER FIRST STATE VISIT IN 44 YEARS"], M, y, f_sub, RED,
+    draw_lines(d, ["NVIDIA CEO GRILLED BY SENATE  •  BITCOIN CRASHES 14%  •  "
+                   "HOUTHI MISSILE HITS RIYADH"], M, y, f_sub, RED,
                align="center", width=W - 2 * M)
     d.line([M, 96, W - M, 96], fill=INK, width=2)
     d.line([M, 99, W - M, 99], fill=INK, width=1)
@@ -281,12 +304,12 @@ def section_counts(d, img):
     f_b = font(SANS_B, 14)
     f_r = font(SANS, 11)
     y = 106
-    d.text((M, y), "36 STORIES  ·  8 REGIONS  ·  18 FIELDS", font=f_b, fill=INK)
-    r = "MORNING EDITION — NEWS SO FAR TODAY"
+    d.text((M, y), "47 STORIES  ·  8 REGIONS  ·  20 FIELDS", font=f_b, fill=INK)
+    r = "FULL-DAY EDITION — THE WHOLE OF DECEMBER 3"
     d.text((W - M - d.textlength(r, font=f_b), y), r, font=f_b, fill=RED)
     y = 126
-    d.text((M, y), "MIDDLE EAST 3  ·  ASIA 11  ·  EUROPE 4  ·  N. AMERICA 11  ·  "
-                   "S. AMERICA 1  ·  AFRICA 2  ·  OCEANIA 1  ·  GLOBAL 3",
+    d.text((M, y), "MIDDLE EAST 4  ·  ASIA 12  ·  EUROPE 7  ·  N. AMERICA 15  ·  "
+                   "S. AMERICA 1  ·  AFRICA 2  ·  OCEANIA 1  ·  GLOBAL 5",
            font=f_r, fill=GREY)
 
 
@@ -400,14 +423,14 @@ def section_also(d, img):
     d.line([M, y0 + 18, W - M, y0 + 18], fill=INK, width=1)
     f_h = font(SANS_B, 10)
     f_t = font(SANS_B, 8)
-    cols = 3
-    colw = (W - 2 * M - 16) // 3
-    rows = 7
+    cols = 4
+    colw = (W - 2 * M - 24) // 4
+    rows = 8
     for i, item in enumerate(ALSO):
         num, head, tag, region, lon, lat = item
         c, r = divmod(i, rows)
         x = M + c * (colw + 8)
-        y = y0 + 24 + r * 17
+        y = y0 + 24 + r * 16
         d.text((x, y), str(num) + ".", font=f_h, fill=RED)
         # headline, truncated to fit with tag
         maxw = colw - 24 - 52
@@ -470,10 +493,10 @@ for _s in ALSO:
 
 
 def section_map(d, img):
-    y0 = 752
+    y0 = 760
     d.text((M, y0), "WHERE IT HAPPENED — PINS = STORY NUMBERS",
            font=font(SANS_B, 12), fill=INK)
-    mx0, my0, mx1, my1 = M, y0 + 18, W - M, 888
+    mx0, my0, mx1, my1 = M, y0 + 18, W - M, 878
     d.rectangle([mx0, my0, mx1, my1], fill=(214, 230, 238))
     # graticule
     for gx in range(mx0, mx1 + 1, 62):
@@ -521,7 +544,7 @@ def section_footer(d, img):
     y += 14
     d.text((M, y), SOURCES, font=font(SANS, 9), fill=GREY)
     y += 14
-    d.text((M, y), "Compiled 3 December 2026 (morning edition) · The Day in Numbers · "
+    d.text((M, y), "Compiled 3 December 2026 (full-day edition) · The Day in Numbers · "
                    "All figures from the cited sources; nothing invented.",
            font=font(SANS, 9), fill=GREY)
 
